@@ -1,0 +1,8 @@
+[workspace]
+members = ["crates/engine"]
+resolver = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+debug = 1
