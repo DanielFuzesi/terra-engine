@@ -1,6 +1,7 @@
 use winit::application::ApplicationHandler;
-use winit::event::WindowEvent;
+use winit::event::{ElementState, KeyEvent, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
+use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
 
 #[derive(Default)]
@@ -22,7 +23,20 @@ impl ApplicationHandler for App {
             },
             WindowEvent::RedrawRequested => {
                 self.window.as_ref().unwrap().request_redraw();
-            }
+            },
+            WindowEvent::KeyboardInput {
+                event:
+                    KeyEvent {
+                        physical_key: PhysicalKey::Code(KeyCode::Escape),
+                        state: ElementState::Pressed,
+                        repeat: false,
+                        ..
+                    },
+                ..
+            } => {
+                println!("The escape button was pressed; stopping");
+                event_loop.exit();
+            },
             _ => (),
         }
     }
